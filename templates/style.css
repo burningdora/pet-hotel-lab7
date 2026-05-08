@@ -1,0 +1,66 @@
+.main-title {
+    text-align: center;
+    color: #2d5a27;
+    font-family: 'Segoe UI', sans-serif;
+    margin-bottom: 30px;
+}
+
+.pet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.pet-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-left: 6px solid #88d498;
+    transition: transform 0.2s;
+}
+
+.pet-card:hover {
+    transform: scale(1.03);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.pet-type-badge {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.price-container {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed #ddd;
+}
+
+.price-value {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+.price-period {
+    color: #666;
+    font-size: 0.9em;
+}
+body {
+    background-color: #e8f5e9; /* Мягкий светло-зеленый фон */
+    margin: 0;
+    padding: 40px;
+    font-family: 'Segoe UI', sans-serif;
+}

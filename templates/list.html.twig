@@ -1,0 +1,141 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<style>
+    /* Стили для заголовка и кнопки добавления */
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 0 10px;
+    }
+    .main-title {
+        color: #d87093;
+        margin: 0;
+        font-size: 28px;
+    }
+    .btn-add {
+        background: #ff69b4;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+        box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    }
+    .btn-add:hover {
+        background: #db7093;
+        transform: translateY(-2px);
+    }
+
+    /* Стили для карточек */
+    .pet-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+        padding: 10px;
+    }
+    .pet-card {
+        background: #fff;
+        border: 2px solid #fff0f5;
+        border-radius: 20px;
+        padding: 20px;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+    .pet-card:hover {
+        border-color: #ffc0cb;
+        box-shadow: 0 10px 20px rgba(255, 182, 193, 0.2);
+    }
+    .card-header h3 {
+        margin: 0;
+        color: #b03060;
+    }
+    .pet-type-badge {
+        background: #ffe4e1;
+        color: #d87093;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        display: inline-block;
+        margin-top: 8px;
+    }
+    .pet-info {
+        margin-top: 15px;
+        color: #666;
+    }
+    .price-container {
+        margin-top: 15px;
+        padding-top: 10px;
+        border-top: 1px dashed #ffc0cb;
+        text-align: right;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .price-value {
+        color: #ff69b4;
+        font-weight: bold;
+        font-size: 18px;
+    }
+    
+    /* СТИЛЬ КНОПКИ УДАЛЕНИЯ */
+    .btn-delete {
+        background: none;
+        border: 1px solid #ffb6c1;
+        color: #db7093;
+        padding: 5px 12px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 12px;
+        transition: 0.3s;
+    }
+    .btn-delete:hover {
+        background: #fff0f5;
+        border-color: #ff69b4;
+    }
+
+    .empty-msg {
+        text-align: center;
+        color: #db7093;
+        grid-column: 1 / -1;
+        font-style: italic;
+    }
+</style>
+
+<div class="header-container">
+    <h2 class="main-title">Наши пушистые гости 🐾</h2>
+    <a href="add.php" class="btn-add">+ Добавить гостя</a>
+</div>
+
+<div class="pet-grid">
+    {% for pet in pets %}
+        <div class="pet-card">
+            <div class="card-header">
+                <h3>{{ pet.name }}</h3>
+                <span class="pet-type-badge">{{ pet.type }}</span>
+            </div>
+            
+            <div class="pet-info">
+                <p><b>Порода:</b> {{ pet.breed }}</p>
+                <div class="price-container">
+                    {# Кнопка удаления слева внизу #}
+                    <a href="delete.php?id={{ pet.id }}" class="btn-delete" onclick="return confirm('Выселить постояльца?')">🗑 Выселить</a>
+                    
+                    <span class="price-value">{{ pet.price | format_price }}</span>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-msg">
+            <p>В отеле пока нет постояльцев. Будьте первыми! ✨</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
